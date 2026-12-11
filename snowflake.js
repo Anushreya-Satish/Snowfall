@@ -1,21 +1,27 @@
 class snowflake {
   constructor(x, y) {
+    const MatterLib = typeof Matter !== "undefined" ? Matter : null;
     var options = {
       friction: 0.001,
       restitution: 0.1,
     };
     this.r = 15;
-    this.body = Bodies.circle(x, y, this.r, options);
     this.img = loadImage("snowflake1.png");
     this.trajectory = [];
-    World.add(world, this.body);
+    this.body = null;
+
+    if (MatterLib && typeof world !== "undefined" && world) {
+      this.body = MatterLib.Bodies.circle(x, y, this.r, options);
+      MatterLib.World.add(world, this.body);
+    }
   }
 
   display() {
-    var pos = this.body.position;
-    this.trajectory.push([pos.x, pos.y]);
-    if (this.trajectory.length > 25) {
-      this.trajectory.shift();
+    if (this.body && this.body.position) {
+      this.trajectory.push([this.body.position.x, this.body.position.y]);
+      if (this.trajectory.length > 25) {
+        this.trajectory.shift();
+      }
     }
 
     for (var i = 0; i < this.trajectory.length; i++) {
