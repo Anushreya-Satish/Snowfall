@@ -3,9 +3,9 @@ const World = Matter.World;
 const Bodies = Matter.Bodies;
 
 var BackgroundImage;
-var olaf, olafImg;
+var olafImg;
 var music;
-var titleSprite, textImg;
+var textImg;
 var engine, world, snow;
 
 function preload() {
@@ -21,26 +21,23 @@ function setup() {
   engine = Engine.create();
   world = engine.world;
 
-  if (music && typeof music.play === "function") {
+  snow = new snowflake(random(0, 1536), random(0, 719));
+}
+
+function mousePressed() {
+  if (music && !music.isPlaying()) {
     music.play();
   }
-
-  olaf = createSprite(740, 500, 20, 20);
-  olaf.addImage(olafImg);
-  olaf.scale = 0.5;
-
-  titleSprite = createSprite(1300, 650, 10, 10);
-  titleSprite.addImage(textImg);
-  titleSprite.scale = 1;
-
-  snow = new snowflake(random(0, 1536), random(0, 719));
 }
 
 function draw() {
   background(BackgroundImage);
   Engine.update(engine);
 
-  snow.display();
+  imageMode(CENTER);
+  image(olafImg, 740, 500, olafImg.width * 0.5, olafImg.height * 0.5);
+  image(textImg, 1300, 650);
+  imageMode(CORNER);
 
-  drawSprites();
+  snow.display();
 }
